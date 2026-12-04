@@ -455,9 +455,7 @@ impl Memory {
     pub fn clear(&mut self, now: u64) -> Result<usize> {
         self.check_time(now)?;
         let removed = self.len;
-        for slot in &mut self.slots {
-            *slot = None;
-        }
+        self.slots.fill(None);
         self.head = 0;
         self.len = 0;
         self.last_mutation_ns = now;

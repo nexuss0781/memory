@@ -146,6 +146,16 @@ stmem theorems
 # ALL 7 SHORT-TERM MEMORY THEOREMS VERIFIED ON PRODUCTION ENGINE
 ```
 
+## Continuous integration
+
+`.github/workflows/short-term-memory.yml` runs on every change to this component:
+a matrix of `test` jobs across ubuntu/macos/windows (build, test, clippy, rustdoc,
+`-p`-scoped `cargo fmt`), an MSRV (1.89) job, a C ABI smoke job (ubuntu/macos),
+and a CLI end-to-end job (create/enqueue/inspect/verify/dump, corruption
+detection, rehearsal/distraction/clear, bench). `RUSTFLAGS=-D warnings` and
+`RUSTDOCFLAGS=-D warnings` are enforced throughout. The format check is scoped
+to the STM packages so it never traverses the Sensory-Memory path dependency.
+
 Theorems cover capacity bounds (4.1), Peterson decay / half-life (4.2), rehearsal
 maintenance (4.3), chunking effective capacity (4.4), decay–interference (4.5),
 and constant-time FIFO + bounded footprint (4.6, 4.7).
