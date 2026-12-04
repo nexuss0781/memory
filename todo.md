@@ -54,7 +54,13 @@ or placeholder components.
   Linux/macOS/Windows (fmt/build/test/doc/clippy + handoff), official MSRV
   1.89.0, release + benchmark job. Local authoring used the nightly 1.92
   @rusttonpm toolchain; nothing nightly is used in code.
-- PR: (filled after opening)
+- PR: https://github.com/nexuss0781/memory/pull/5 — all CI checks green
+  (official stable Linux/macOS/Windows, official MSRV 1.89.0, release and
+  measurements, Devin review). One real Windows-only defect was found by CI
+  and fixed: checkpoint's non-Unix path reopened+locked the compacted file
+  while the renamed temp handle still held the exclusive file lock, yielding
+  `Busy`; the temp handle is now dropped before reopening. Final CI run:
+  https://github.com/nexuss0781/memory/actions/runs/47377340176 (green).
 
 
 ## Engineering decisions
