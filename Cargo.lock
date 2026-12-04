@@ -12,3 +12,10 @@ dependencies = [
 [[package]]
 name = "sensory-memory"
 version = "1.0.0"
+
+[[package]]
+name = "sensory-memory-ffi"
+version = "1.0.0"
+dependencies = [
+ "sensory-memory",
+]

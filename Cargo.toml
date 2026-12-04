@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     "crates/sensory-memory",
     "crates/sensory-cli",
+    "crates/sensory-ffi",
 ]
 
 [workspace.package]
