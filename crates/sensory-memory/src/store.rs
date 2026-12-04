@@ -475,6 +475,10 @@ impl ModalityStore {
 
     fn rewrite_header(&mut self, idx: usize) -> Result<()> {
         let Some(file) = &self.file else { return Ok(()) };
+        if file.is_read_only() {
+            // Read-only views (e.g. a `Resume` rebase) change memory only.
+            return Ok(());
+        }
         let base = idx * self.stride;
         let header = if self.slots[idx].occupied() {
             self.slots[idx].header(self.modality)

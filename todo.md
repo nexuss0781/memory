@@ -17,9 +17,9 @@ Rule: one component at a time; each one is implemented, unit-tested and committe
 | (integrity) | `persist::crc32c` — CRC-32C (HW SSE4.2 + slicing-by-8) | [x] |
 | (persistence) | `persist::format` — `.smem` binary format: superblock + slot codec | [x] |
 | (persistence) | `persist::file` — create/open/lock/recover, positional slot writes, durability | [x] |
-| Def 2.3, Axiom 3.1 | `system` — `SensoryMemory`: canonical tri-modal system, per-modality locks | [ ] |
-| (Sperling partial report) | `attention` — cues, recency/salience selection, transfer sinks → STM | [ ] |
-| (operations) | `stats` — counters per modality + persistence | [ ] |
+| Def 2.3, Axiom 3.1 | `system` — `SensoryMemory`: canonical tri-modal system, per-modality locks | [x] |
+| (Sperling partial report) | `attention` — cues, recency/salience selection, transfer sinks → STM | [x] |
+| (operations) | `stats` — counters per modality + persistence | [x] |
 | §6 verification | Integration tests: every theorem 4.1–4.7 re-verified in Rust | [ ] |
 | (robustness) | Crash/torn-write/truncation/corruption recovery tests | [ ] |
 | Axiom 3.1 | Concurrency tests (parallel modalities, many threads) | [ ] |

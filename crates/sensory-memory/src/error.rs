@@ -87,6 +87,9 @@ pub enum SensoryError {
 
     /// The file does not exist and creation was not requested.
     NotFound(PathBuf),
+
+    /// A mutation was attempted on a system opened read-only.
+    ReadOnly,
 }
 
 impl SensoryError {
@@ -109,6 +112,7 @@ impl SensoryError {
             SensoryError::IncompatibleParameters(_) => -9,
             SensoryError::AlreadyExists(_) => -10,
             SensoryError::NotFound(_) => -11,
+            SensoryError::ReadOnly => -12,
         }
     }
 }
@@ -153,6 +157,7 @@ impl fmt::Display for SensoryError {
             SensoryError::Locked(p) => write!(f, "sensory store {} is locked by another handle", p.display()),
             SensoryError::AlreadyExists(p) => write!(f, "sensory store {} already exists", p.display()),
             SensoryError::NotFound(p) => write!(f, "sensory store {} does not exist", p.display()),
+            SensoryError::ReadOnly => f.write_str("sensory memory was opened read-only"),
         }
     }
 }
