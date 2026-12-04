@@ -23,12 +23,17 @@ fn lookup_cost_is_flat_in_store_size() {
         m
     };
     let probe = Key::new(b"k0050000").unwrap();
+    const BATCH: u64 = 500_000;
     let time_lookups = |m: &Memory, now: u64| -> u128 {
-        // Minimum of three batches suppresses scheduler noise on shared CI.
+        // One untimed warmup, then the minimum of three large batches so
+        // scheduler/AV noise is proportional rather than dominant.
+        for _ in 0..BATCH {
+            std::hint::black_box(m.retrieve_semantic(&probe, now).unwrap());
+        }
         (0..3)
             .map(|_| {
                 let start = std::time::Instant::now();
-                for _ in 0..20_000 {
+                for _ in 0..BATCH {
                     std::hint::black_box(m.retrieve_semantic(&probe, now).unwrap());
                 }
                 start.elapsed().as_nanos()
@@ -40,7 +45,7 @@ fn lookup_cost_is_flat_in_store_size() {
     let large = time_lookups(&build(100_000), 100_000);
     assert!(
         (large as f64) < 5.0 * (small as f64).max(1.0),
-        "small={small}ns large={large}ns for 20k lookups"
+        "small={small}ns large={large}ns for {BATCH} lookups"
     );
 }
 

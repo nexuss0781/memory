@@ -35,7 +35,19 @@ jobs:
           components: rustfmt, clippy
       - run: cargo fmt --package long-term-memory --package long-term-memory-integration -- --check
       - run: cargo build --workspace --all-targets --locked
-      - run: cargo test --workspace --all-targets --locked
+      - name: Test (full output captured on failure)
+        shell: bash
+        run: |
+          if ! cargo test --workspace --all-targets --locked 2>&1 | tee test-output.txt; then
+            {
+              echo '### Failing test output (windows diagnostic)'
+              echo '```'
+              tail -n 120 test-output.txt
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+            tail -n 1 test-output.txt | head -c 900 |               awk '{ gsub(/\r?\n/," "); print "::error::" $0 }' || true
+            exit 1
+          fi
       - run: cargo test --workspace --doc --locked
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo doc --workspace --no-deps --locked
