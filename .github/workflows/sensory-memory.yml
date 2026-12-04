@@ -37,7 +37,7 @@ jobs:
         shell: bash
         run: |
           # Surface rustc diagnostics as annotations (readable without raw logs).
-          grep -E '^(error|warning)' -A12 build.log | head -150 > diag.txt || true
+          sed 's/\x1b\[[0-9;]*m//g' build.log | grep -vE '^\s*(Compiling|Downloaded|Downloading|Updating|Locking|Adding)' | tail -80 > diag.txt || true
           msg=$(sed ':a;N;$!ba;s/%/%25/g;s/\r/%0D/g;s/\n/%0A/g' diag.txt)
           echo "::error title=rustc diagnostics::${msg}"
       - name: Test
