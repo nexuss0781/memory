@@ -118,6 +118,10 @@ pub const MAX_EXTENDED_CAPACITY: usize = 65_536;
 /// Hard engineering ceiling on the payload of a single slot (16 MiB).
 pub const MAX_SLOT_PAYLOAD: usize = 16 * 1024 * 1024;
 
+/// Hard engineering ceiling on the bytes of one modality region
+/// (`capacity × slot stride`), 4 GiB.
+pub const MAX_REGION_BYTES: u64 = 4 * 1024 * 1024 * 1024;
+
 /// Accepted range for `τ` in seconds.
 pub const TAU_RANGE: (f64, f64) = (1e-6, 1e6);
 
@@ -190,6 +194,12 @@ impl ModalityParams {
                 self.max_payload
             )));
         }
+        let region = self.capacity as u64 * u64::from(crate::persist::format::slot_stride(self.max_payload));
+        if region > MAX_REGION_BYTES {
+            return Err(SensoryError::InvalidConfig(format!(
+                "{m} region of {region} bytes exceeds {MAX_REGION_BYTES} (capacity × slot size)"
+            )));
+        }
         Ok(())
     }
 }
@@ -255,5 +265,11 @@ mod tests {
         let mut p = ModalityParams::canonical(m);
         p.max_payload = MAX_SLOT_PAYLOAD + 1;
         assert!(p.validate(m, CapacityPolicy::Specification).is_err());
+        let p = ModalityParams {
+            capacity: MAX_EXTENDED_CAPACITY,
+            max_payload: MAX_SLOT_PAYLOAD,
+            ..ModalityParams::canonical(m)
+        };
+        assert!(p.validate(m, CapacityPolicy::Extended).is_err());
     }
 }

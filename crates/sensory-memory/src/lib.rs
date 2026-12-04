@@ -8,5 +8,7 @@ pub mod error;
 pub mod modality;
 pub mod persist;
 pub mod ring;
+pub mod stats;
+pub mod store;
 pub mod time;
 pub mod trace;
