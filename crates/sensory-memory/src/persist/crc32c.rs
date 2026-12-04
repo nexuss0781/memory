@@ -39,8 +39,8 @@ static TABLES: [[u32; 256]; 8] = make_tables();
 /// Portable slicing-by-8 update of the raw (pre-inverted) CRC state.
 fn update_portable(mut crc: u32, data: &[u8]) -> u32 {
     let t = &TABLES;
-    let mut chunks = data.chunks_exact(8);
-    for c in &mut chunks {
+    let (chunks, rest) = data.as_chunks::<8>();
+    for c in chunks {
         let lo = u32::from_le_bytes([c[0], c[1], c[2], c[3]]) ^ crc;
         let hi = u32::from_le_bytes([c[4], c[5], c[6], c[7]]);
         crc = t[7][(lo & 0xFF) as usize]
@@ -52,7 +52,7 @@ fn update_portable(mut crc: u32, data: &[u8]) -> u32 {
             ^ t[1][((hi >> 16) & 0xFF) as usize]
             ^ t[0][(hi >> 24) as usize];
     }
-    for &b in chunks.remainder() {
+    for &b in rest {
         crc = t[0][((crc ^ u32::from(b)) & 0xFF) as usize] ^ (crc >> 8);
     }
     crc
@@ -66,15 +66,13 @@ mod hw {
     #[target_feature(enable = "sse4.2")]
     pub(super) fn update_sse42(crc: u32, data: &[u8]) -> u32 {
         let mut c64 = u64::from(crc);
-        let mut chunks = data.chunks_exact(8);
-        for c in &mut chunks {
-            let mut w = [0u8; 8];
-            w.copy_from_slice(c);
-            c64 = _mm_crc32_u64(c64, u64::from_le_bytes(w));
+        let (chunks, rest) = data.as_chunks::<8>();
+        for c in chunks {
+            c64 = _mm_crc32_u64(c64, u64::from_le_bytes(*c));
         }
         // The CRC state always fits in 32 bits.
         let mut crc = c64 as u32;
-        for &b in chunks.remainder() {
+        for &b in rest {
             crc = _mm_crc32_u8(crc, b);
         }
         crc
