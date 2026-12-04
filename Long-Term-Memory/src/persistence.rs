@@ -333,13 +333,19 @@ impl Store {
         }
         #[cfg(not(unix))]
         {
-            // Windows cannot rename over an open file: release, rename, reopen.
+            // Windows cannot rename over an open file: release the live
+            // handle, rename, then release the temp handle before reopening.
+            // The temp handle still holds the exclusive file lock after the
+            // rename, and a second lock on the same file object would fail
+            // with `Busy` unless it is dropped first.
             let old = self.file.take();
             drop(old);
             if let Err(e) = std::fs::rename(&temp_path, &self.path) {
+                drop(temp);
                 self.poisoned = true;
                 return Err(Error::Io(e));
             }
+            drop(temp);
             let file = OpenOptions::new().read(true).write(true).open(&self.path)?;
             lock(&file)?;
             self.file = Some(file);
