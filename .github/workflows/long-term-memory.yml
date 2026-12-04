@@ -43,7 +43,7 @@ jobs:
           status=${PIPESTATUS[0]}
           set -e
           if [ "$status" -ne 0 ]; then
-            grep -E "panicked at|assertion|FAILED|failures:|left:|right:|test result" test-output.txt | tail -n 25 > failure-lines.txt
+            grep -A2 -E "panicked at|assertion|FAILED|failures:|left:|right:|test result" test-output.txt | tail -n 40 > failure-lines.txt
             n=1
             while IFS= read -r line; do
               printf '%s' "$line" | head -c 800 | awk -v n="$n" '{ gsub(/[\r\n\t]/," "); print "::error::" n ": " $0 }'
