@@ -1,7 +1,7 @@
 //! # sensory-memory
 //!
 //! Production implementation of **Vol. I — A Canonical Mathematical
-//! Architecture for Sensory Memory** (`papers/01_sensory_memory.md`): three
+//! Architecture for Sensory Memory** (`papers/01_sensory_memory.md` at the repository root): three
 //! independent fixed-capacity ring buffers — iconic, echoic and haptic —
 //! governed by exponential decay, with O(1) operations, a constant memory
 //! footprint, and crash-safe persistence in the `.smem` binary format.

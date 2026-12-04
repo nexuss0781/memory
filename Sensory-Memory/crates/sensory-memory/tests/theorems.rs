@@ -1,5 +1,5 @@
 //! Executable re-verification of every theorem of Vol. I §4 against the
-//! public API, mirroring `verification/verify_sensory.py` and its recorded
+//! public API, mirroring the repository-root `verification/verify_sensory.py` and its recorded
 //! output `verification/sensory_output.txt`.
 
 use std::sync::Arc;

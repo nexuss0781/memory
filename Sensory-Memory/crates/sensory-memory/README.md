@@ -2,7 +2,7 @@
 
 Production sensory memory for AGI systems. This crate implements
 **Vol. I — A Canonical Mathematical Architecture for Sensory Memory**
-(`papers/01_sensory_memory.md`).
+([`papers/01_sensory_memory.md`](../../../papers/01_sensory_memory.md)).
 
 - **Three independent modalities** with the canonical parameters:
 

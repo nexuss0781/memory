@@ -1,5 +1,5 @@
 //! `smem theorems`: the verification protocol of Vol. I §6
-//! (`verification/verify_sensory.py`) re-executed against the production
+//! (repository-root `verification/verify_sensory.py`) re-executed against the production
 //! implementation. Values are observed through stored traces, not just the
 //! closed-form formulas. Exit status is non-zero if any check fails.
 

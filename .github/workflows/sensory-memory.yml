@@ -3,11 +3,22 @@ name: sensory-memory
 on:
   push:
     branches: [main]
+    paths:
+      - "Sensory-Memory/**"
+      - ".github/workflows/sensory-memory.yml"
   pull_request:
+    paths:
+      - "Sensory-Memory/**"
+      - ".github/workflows/sensory-memory.yml"
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# The Sensory Memory implementation is a self-contained Cargo workspace.
+defaults:
+  run:
+    working-directory: Sensory-Memory
 
 env:
   CARGO_TERM_COLOR: always

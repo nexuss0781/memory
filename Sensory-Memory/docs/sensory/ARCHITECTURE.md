@@ -1,6 +1,6 @@
 # Sensory Memory — Architecture
 
-This document explains how `papers/01_sensory_memory.md` (Vol. I) becomes a
+This document explains how [`papers/01_sensory_memory.md`](../../../papers/01_sensory_memory.md) (Vol. I) becomes a
 production component. It covers the engineering extensions made to the theory,
 with justifications, and the contract that downstream AGI components consume.
 

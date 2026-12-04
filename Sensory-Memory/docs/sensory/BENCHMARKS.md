@@ -59,5 +59,5 @@ Theorem S4: the stored-item count stays at 12 with a 787 776-byte arena from
 100 to 100 000 pushes. The canonical `.smem` file stays at 898 496 bytes
 across 100 000 inserts.
 
-All checks of the reference protocol (`verification/verify_sensory.py`) pass
+All checks of the reference protocol ([`verification/verify_sensory.py`](../../../verification/verify_sensory.py)) pass
 against the production code.

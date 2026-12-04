@@ -1,6 +1,6 @@
 # Sensory Memory — Engineering Plan (Vol. I → production)
 
-Scope: **Sensory Memory only** (`papers/01_sensory_memory.md`). Language: **Rust** (Vol. V verdict).
+Scope: **Sensory Memory only** ([`../papers/01_sensory_memory.md`](../papers/01_sensory_memory.md)). Language: **Rust** (Vol. V verdict).
 Rule: one component at a time; each one is implemented, unit-tested and committed before the next.
 
 ## Spec → component map
