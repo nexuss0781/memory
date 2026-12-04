@@ -48,8 +48,9 @@ fn complete_state_round_trip_maximum_payloads_and_fixed_file_size() {
 #[test]
 fn rejected_and_panicking_transactions_do_not_publish() {
     let path = Temp::new();
-    let mut s = Store::create(path.path()).unwrap();
+    drop(Store::create(path.path()).unwrap());
     let disk = std::fs::read(path.path()).unwrap();
+    let mut s = Store::open(path.path()).unwrap();
     let generation = s.recovery();
     assert!(s
         .transaction(|m| {
@@ -66,7 +67,9 @@ fn rejected_and_panicking_transactions_do_not_publish() {
     assert!(panic.is_err());
     assert_eq!(*s.memory(), Memory::new());
     assert_eq!(s.recovery(), generation);
+    drop(s); // Windows byte-range locks also exclude separate raw readers.
     assert_eq!(std::fs::read(path.path()).unwrap(), disk);
+    let mut s = Store::open(path.path()).unwrap();
     s.transaction(|m| m.observe(Payload::single(b"committed")?, 0, 1))
         .unwrap();
 }
@@ -106,12 +109,13 @@ fn newest_bank_corruption_recovers_previous_snapshot_and_repair() {
 #[test]
 fn torn_inactive_writes_at_structural_boundaries() {
     let path = Temp::new();
-    let mut s = Store::create(path.path()).unwrap();
+    drop(Store::create(path.path()).unwrap());
     let initial = std::fs::read(path.path()).unwrap();
+    let mut s = Store::open(path.path()).unwrap();
     s.transaction(|m| m.observe(Payload::single(b"new")?, 0, 1))
         .unwrap();
-    let committed = std::fs::read(path.path()).unwrap();
     drop(s);
+    let committed = std::fs::read(path.path()).unwrap();
     for cut in [
         0,
         1,
