@@ -68,3 +68,19 @@ cd Working-Memory
 cargo test --workspace --all-targets --locked
 cargo run --release --locked --example benchmark
 ```
+
+**Vol. IV (Long-Term Memory)** is implemented in
+[`Long-Term-Memory/`](Long-Term-Memory/): the five subsystems of the paper —
+explicit episodic and semantic stores with power-law forgetting
+`R=(1+t)^-c`, spacing-effect review and bounded systems consolidation; and
+implicit procedural (power law of practice), priming and Rescorla–Wagner
+conditioning stores — behind an `O(log n)` retrieval engine with a durable,
+append-log `.ltm` format, an operations CLI and a WM→LTM consolidation
+adapter. See its README for the mathematical interpretations, limits and usage.
+
+```console
+cd Long-Term-Memory
+cargo test --workspace --all-targets --locked
+cargo run --release --locked --example benchmark
+cargo run --locked -p long-term-memory-integration -- /tmp/handoff.ltm
+```

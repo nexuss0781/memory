@@ -19,3 +19,7 @@
 
 # Working-memory runtime checkpoints.
 *.wmem
+
+# Long-term-memory runtime stores and checkpoint temp files.
+*.ltm
+*.ltm.tmp-*
