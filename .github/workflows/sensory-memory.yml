@@ -32,18 +32,21 @@ jobs:
         run: |
           set -o pipefail
           cargo build --workspace --all-targets --locked 2>&1 | tee build.log
+      - name: Test
+        run: cargo test --workspace --locked
+      - name: Clippy
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo clippy --workspace --all-targets --locked 2>&1 | tee build.log
       - name: Report compiler diagnostics
         if: failure()
         shell: bash
         run: |
           # Surface rustc diagnostics as annotations (readable without raw logs).
-          sed 's/\x1b\[[0-9;]*m//g' build.log | grep -vE '^\s*(Compiling|Downloaded|Downloading|Updating|Locking|Adding)' | tail -80 > diag.txt || true
+          sed 's/\x1b\[[0-9;]*m//g' build.log | grep -vE '^\s*(Checking|Compiling|Downloaded|Downloading|Updating|Locking|Adding)' | head -150 > diag.txt || true
           msg=$(sed ':a;N;$!ba;s/%/%25/g;s/\r/%0D/g;s/\n/%0A/g' diag.txt)
           echo "::error title=rustc diagnostics::${msg}"
-      - name: Test
-        run: cargo test --workspace --locked
-      - name: Clippy
-        run: cargo clippy --workspace --all-targets --locked
       - name: Docs
         run: cargo doc --workspace --no-deps --locked
       - name: Verification protocol (§6) on the real implementation
