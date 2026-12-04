@@ -1,7 +1,8 @@
-# Local Rust toolchain bootstrap (installed via @rusttonpm/@rustbin npm packages
-# with --prefix); not part of the source tree.
+# Local Rust toolchain bootstrap (installed via @rusttonpm/@rustbin/@toolchain-bin
+# npm packages with --prefix); not part of the source tree.
 /toolchain/
 /toolchain-188/
+/toolchain-199/
 
 # npm bootstrap artifacts used only to provision the local toolchain.
 /node_modules/
