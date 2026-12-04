@@ -35,7 +35,7 @@ jobs:
           components: rustfmt, clippy
       - run: cargo fmt --package long-term-memory --package long-term-memory-integration -- --check
       - run: cargo build --workspace --all-targets --locked
-      - name: Test (failure detail as annotations)
+      - name: Test (failure digest as annotations)
         shell: bash
         run: |
           set +e
@@ -43,12 +43,16 @@ jobs:
           status=${PIPESTATUS[0]}
           set -e
           if [ "$status" -ne 0 ]; then
-            grep -A2 -E "panicked at|assertion|FAILED|failures:|left:|right:|test result" test-output.txt | tail -n 40 > failure-lines.txt || true
-            n=1
-            while IFS= read -r line; do
-              printf '%s' "$line" | head -c 800 | awk -v n="$n" '{ gsub(/[\r\n\t]/," "); print "::error::" n ": " $0 }'
-              n=$((n+1))
-            done < failure-lines.txt
+            grep -aE "panicked at|FAILED|failures:|left:|right:|ltm: |assertion|error: test failed" test-output.txt | sed -e 's/\x1b\[[0-9;]*m//g' | tail -n 30 > failure-lines.txt || true
+            tr '\n' '|' < failure-lines.txt | sed -e 's/||*/|/g' > failure-joined.txt || true
+            joined=$(cat failure-joined.txt)
+            chunk=0
+            while [ -n "$joined" ] && [ "$chunk" -lt 6 ]; do
+              piece=$(printf '%s' "$joined" | cut -c1-900)
+              printf '%s' "$piece" | tr -d '\r' | awk -v c="$chunk" '{ gsub(/[\t]/," "); print "::error::c" c ": " $0 }'
+              joined=$(printf '%s' "$joined" | cut -c902-)
+              chunk=$((chunk+1))
+            done
             exit 1
           fi
       - run: cargo test --workspace --doc --locked
