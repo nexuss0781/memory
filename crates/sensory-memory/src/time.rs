@@ -147,9 +147,19 @@ impl ManualClock {
     /// Moves the clock forward by `d`.
     pub fn advance(&self, d: Duration) {
         let ns = u64::try_from(d.as_nanos()).unwrap_or(u64::MAX);
-        let _ = self
-            .now
-            .fetch_update(Ordering::AcqRel, Ordering::Acquire, |v| Some(v.saturating_add(ns)));
+        // Explicit CAS loop: saturating add, portable across toolchains
+        // (`fetch_update` is deprecated in newer releases, `try_update` is
+        // unavailable at the MSRV).
+        let mut cur = self.now.load(Ordering::Acquire);
+        loop {
+            match self
+                .now
+                .compare_exchange_weak(cur, cur.saturating_add(ns), Ordering::AcqRel, Ordering::Acquire)
+            {
+                Ok(_) => break,
+                Err(actual) => cur = actual,
+            }
+        }
     }
 
     /// Moves the clock forward by `secs` seconds.
