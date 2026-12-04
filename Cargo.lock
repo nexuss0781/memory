@@ -3,5 +3,12 @@
 version = 4
 
 [[package]]
+name = "sensory-cli"
+version = "1.0.0"
+dependencies = [
+ "sensory-memory",
+]
+
+[[package]]
 name = "sensory-memory"
 version = "1.0.0"

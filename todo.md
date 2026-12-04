@@ -23,9 +23,9 @@ Rule: one component at a time; each one is implemented, unit-tested and committe
 | §6 verification | Integration tests: every theorem 4.1–4.7 re-verified in Rust | [x] |
 | (robustness) | Crash/torn-write/truncation/corruption recovery tests | [x] |
 | Axiom 3.1 | Concurrency tests (parallel modalities, many threads) | [x] |
-| (ops tooling) | `smem` CLI: create / inspect / verify / push / theorems / bench | [ ] |
+| (ops tooling) | `smem` CLI: create / inspect / verify / push / theorems / bench | [x] |
 | Vol. V §3.6 | C ABI (`sensory-memory-ffi`) + header + C smoke test | [ ] |
-| §5 complexity | Benchmark: per-op time constant over n = 10³…10⁶, footprint constant | [ ] |
+| §5 complexity | Benchmark: per-op time constant over n = 10³…10⁶, footprint constant | [x] |
 | — | Docs: architecture & traceability matrix, binary format spec, README | [ ] |
 | — | CI workflow (build, test, clippy, FFI smoke) | [ ] |
 | — | Final verification pass + PR | [ ] |
