@@ -23,12 +23,23 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
       - name: Build
-        run: cargo build --workspace --all-targets --locked
+        shell: bash
+        run: |
+          set -o pipefail
+          cargo build --workspace --all-targets --locked 2>&1 | tee build.log
+      - name: Report compiler diagnostics
+        if: failure()
+        shell: bash
+        run: |
+          # Surface rustc diagnostics as annotations (readable without raw logs).
+          grep -E '^(error|warning)' -A12 build.log | head -150 > diag.txt || true
+          msg=$(sed ':a;N;$!ba;s/%/%25/g;s/\r/%0D/g;s/\n/%0A/g' diag.txt)
+          echo "::error title=rustc diagnostics::${msg}"
       - name: Test
         run: cargo test --workspace --locked
       - name: Clippy
@@ -44,7 +55,7 @@ jobs:
     name: MSRV (1.89)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@1.89
       - run: cargo test --workspace --locked
 
@@ -56,7 +67,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
       - run: sh scripts/ffi-smoke.sh
 
@@ -64,7 +75,7 @@ jobs:
     name: CLI end-to-end
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo build --release --locked -p sensory-cli
       - name: create / push / inspect / verify / dump / corruption detection
