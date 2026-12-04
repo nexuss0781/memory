@@ -16,3 +16,6 @@
 *.stmem
 *.smem
 *.smem.tmp-*
+
+# Working-memory runtime checkpoints.
+*.wmem

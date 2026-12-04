@@ -55,3 +55,16 @@ cd Sensory-Memory
 cargo test --workspace            # 80+ tests: theorems, persistence, crash recovery, concurrency
 cargo run --release -p sensory-cli -- theorems   # §6 protocol on the real implementation
 ```
+
+**Vol. III (Working Memory)** is implemented in
+[`Working-Memory/`](Working-Memory/): a bounded four-component Baddeley engine,
+explicit phonological rehearsal/decay, independent visual storage, executive
+controls, multimodal binding, a durable `.wmem` format and an operations CLI.
+It includes an optional adapter from the shipped [STM](Short-Term-Memory/) API.
+See its README for installation, mathematical interpretations, limits and usage.
+
+```console
+cd Working-Memory
+cargo test --workspace --all-targets --locked
+cargo run --release --locked --example benchmark
+```
