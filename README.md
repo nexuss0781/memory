@@ -36,3 +36,20 @@ All protocols passed. Complexity constraints ($O(n)$ / $O(1)$ / $O(\log n)$, no 
 ## Verdict
 
 **Implementation language: Rust** — unconditional. See `05_verdict_implementation_language.md`.
+
+## Implementation
+
+**Vol. I (Sensory Memory) is implemented** as a production Rust component in
+`crates/`:
+
+| Path | What it is |
+|---|---|
+| `crates/sensory-memory` | the library: tri-modal decay ring buffers, `.smem` persistence, attention, with zero dependencies |
+| `crates/sensory-ffi` | C ABI (`libsensory_memory_ffi` + `include/sensory_memory.h`) |
+| `crates/sensory-cli` | `smem` operations tool (`inspect`, `verify`, `theorems`, `bench`, …) |
+| `docs/sensory/` | architecture and traceability, the `.smem` format spec, benchmarks |
+
+```console
+cargo test --workspace            # 80+ tests: theorems, persistence, crash recovery, concurrency
+cargo run --release -p sensory-cli -- theorems   # §6 protocol on the real implementation
+```

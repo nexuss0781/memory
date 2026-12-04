@@ -9,6 +9,7 @@ repository.workspace = true
 authors.workspace = true
 keywords = ["memory", "agi", "cognitive-architecture", "ring-buffer", "sensory"]
 categories = ["data-structures", "science", "simulation"]
+readme = "README.md"
 
 [lib]
 name = "sensory_memory"
