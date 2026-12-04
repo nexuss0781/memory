@@ -636,6 +636,7 @@ mod tests {
 
     #[test]
     fn roundtrip_through_c_abi() {
+        // SAFETY: every pointer passed below is valid for the duration of the call.
         unsafe {
             let mut h = ptr::null_mut();
             assert_eq!(smem_open_memory(ptr::null(), &mut h), SMEM_OK);
