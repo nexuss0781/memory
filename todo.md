@@ -15,7 +15,7 @@ Rust, standard library only; no research prototype or placeholder components.
 - [x] 6. Verify equations, model invariants, errors, concurrency, durability,
   corruption/torn writes, CLI and million-operation boundedness; measure actual code.
 - [x] 7. Finish architecture/format/integration/operations docs and official-toolchain CI.
-- [ ] 8. Local verification, review, commit/push current branch, open PR, inspect CI,
+- [x] 8. Local verification, review, commit/push current branch, open PR, inspect CI,
   repair any failures and report actual shipping status.
 
 ## Engineering decisions
@@ -34,3 +34,12 @@ Rust, standard library only; no research prototype or placeholder components.
   uncertain I/O poisons the handle. Reopen resolves which complete generation won.
 - Rust safety alone does not prove runtime complexity or biological/AGI capability.
   Disk latency, locks, caller work, and integration copying are not hard-real-time.
+
+## Delivery result
+
+- Implementation and documentation complete; no deferred WM components.
+- Local debug/release: 23 tests plus one executable documentation test passed.
+- Official stable Linux/macOS/Windows, official Rust 1.89.0 MSRV, and release/
+  measurement jobs all passed on implementation commit `43f3554` (run 47342523891).
+- PR: https://github.com/nexuss0781/memory/pull/4 (open for review, not merged).
+- Shipped sensory and short-term source trees and workflows are unchanged.

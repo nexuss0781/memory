@@ -87,3 +87,14 @@ official Rust 1.89.0 MSRV, warnings-as-errors, formatting, clippy, rustdoc, debu
 optimized tests, persistent integration execution, and non-gating measurements.
 Final pull-request check status is reported with delivery, not inferred from local
 bootstrap success. No changes to shipped component workflows are required.
+
+### Recorded official result
+
+Implementation commit `43f3554` passed all five jobs in
+[GitHub Actions run 47342523891](https://github.com/nexuss0781/memory/actions/runs/47342523891):
+stable Ubuntu, macOS and Windows, Rust 1.89.0 MSRV, and optimized tests/measurements.
+The debug and release suites each contain 23 tests; the API documentation example
+adds one rustdoc test. The optional external review check also reported success.
+[PR #4](https://github.com/nexuss0781/memory/pull/4) is open; delivery does not imply
+that it has been merged or deployed into a host AGI system. A test portability
+follow-up keeps raw checkpoint reads outside held Windows byte-range locks.
