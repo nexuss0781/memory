@@ -24,7 +24,7 @@ use crate::error::Result;
 use crate::modality::Modality;
 use crate::system::SensoryMemory;
 use crate::time::Timestamp;
-use crate::trace::{Trace, TraceId, TraceView};
+use crate::trace::{Trace, TraceFlags, TraceId, TraceView};
 
 /// A set of modalities.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -330,7 +330,14 @@ impl SensoryMemory {
             }
             let mut store = self.lock(c.modality);
             let accepted = match store.find(c.id, at) {
-                Some(view) => sink.accept(&view),
+                Some(mut view) => {
+                    // The delivered copy reflects the state the trace will be
+                    // in once accepted; nothing is persisted if declined.
+                    if request.mark_attended {
+                        view.meta.flags = view.meta.flags.with(TraceFlags::ATTENDED);
+                    }
+                    sink.accept(&view)
+                }
                 None => false, // evicted between survey and transfer
             };
             if accepted {

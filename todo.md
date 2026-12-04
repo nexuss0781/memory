@@ -20,9 +20,9 @@ Rule: one component at a time; each one is implemented, unit-tested and committe
 | Def 2.3, Axiom 3.1 | `system` — `SensoryMemory`: canonical tri-modal system, per-modality locks | [x] |
 | (Sperling partial report) | `attention` — cues, recency/salience selection, transfer sinks → STM | [x] |
 | (operations) | `stats` — counters per modality + persistence | [x] |
-| §6 verification | Integration tests: every theorem 4.1–4.7 re-verified in Rust | [ ] |
-| (robustness) | Crash/torn-write/truncation/corruption recovery tests | [ ] |
-| Axiom 3.1 | Concurrency tests (parallel modalities, many threads) | [ ] |
+| §6 verification | Integration tests: every theorem 4.1–4.7 re-verified in Rust | [x] |
+| (robustness) | Crash/torn-write/truncation/corruption recovery tests | [x] |
+| Axiom 3.1 | Concurrency tests (parallel modalities, many threads) | [x] |
 | (ops tooling) | `smem` CLI: create / inspect / verify / push / theorems / bench | [ ] |
 | Vol. V §3.6 | C ABI (`sensory-memory-ffi`) + header + C smoke test | [ ] |
 | §5 complexity | Benchmark: per-op time constant over n = 10³…10⁶, footprint constant | [ ] |
