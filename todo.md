@@ -27,7 +27,7 @@ Rule: one component at a time; each one is implemented, unit-tested and committe
 | Vol. V §3.6 | C ABI (`sensory-memory-ffi`) + header + C smoke test | [x] |
 | §5 complexity | Benchmark: per-op time constant over n = 10³…10⁶, footprint constant | [x] |
 | — | Docs: architecture & traceability matrix, binary format spec, README | [x] |
-| — | CI workflow (build, test, clippy, FFI smoke) | [ ] |
+| — | CI workflow (build, test, clippy, FFI smoke) | [x] |
 | — | Final verification pass + PR | [ ] |
 
 ## Design decisions (locked)

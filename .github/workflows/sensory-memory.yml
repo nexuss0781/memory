@@ -1,0 +1,87 @@
+name: sensory-memory
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+  RUSTDOCFLAGS: -D warnings
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - name: Build
+        run: cargo build --workspace --all-targets --locked
+      - name: Test
+        run: cargo test --workspace --locked
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --locked
+      - name: Docs
+        run: cargo doc --workspace --no-deps --locked
+      - name: Verification protocol (§6) on the real implementation
+        run: cargo run --release --locked -p sensory-cli -- theorems
+      - name: Example (sensor → sensory memory → STM)
+        run: cargo run --release --locked -p sensory-memory --example sensor_to_stm
+
+  msrv:
+    name: MSRV (1.89)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.89
+      - run: cargo test --workspace --locked
+
+  ffi:
+    name: C ABI smoke test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sh scripts/ffi-smoke.sh
+
+  cli:
+    name: CLI end-to-end
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release --locked -p sensory-cli
+      - name: create / push / inspect / verify / dump / corruption detection
+        run: |
+          set -eux
+          S=target/release/smem
+          D=$(mktemp -d)
+          $S create "$D/a.smem" --payload iconic=4096
+          $S push "$D/a.smem" iconic --data "frame-0001" --channel 3 --sync
+          printf 'pcm' | $S push "$D/a.smem" echoic --stdin
+          $S inspect "$D/a.smem"
+          $S inspect "$D/a.smem" --json | python3 -m json.tool > /dev/null
+          $S verify "$D/a.smem"
+          test "$($S dump "$D/a.smem" echoic 0 --resume)" = "pcm"
+          # Flip one payload byte of iconic slot 0: verify must exit 2.
+          printf '\xff' | dd of="$D/a.smem" bs=1 seek=$((4096 + 64 + 2)) conv=notrunc
+          set +e; $S verify "$D/a.smem"; rc=$?; set -e
+          test "$rc" -eq 2
+      - name: Benchmark (Thm 4.5 / 4.7)
+        run: target/release/smem bench --max-exp 6 --dir "$RUNNER_TEMP"
