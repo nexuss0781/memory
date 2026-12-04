@@ -1,11 +1,12 @@
 //! # sensory-memory
 //!
 //! Production implementation of *Vol. I — Canonical Sensory Memory*.
-#![forbid(unsafe_code)]
+#![deny(unsafe_code)]
 
 pub mod decay;
 pub mod error;
 pub mod modality;
+pub mod persist;
 pub mod ring;
 pub mod time;
 pub mod trace;

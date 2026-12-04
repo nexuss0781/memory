@@ -14,9 +14,9 @@ Rule: one component at a time; each one is implemented, unit-tested and committe
 | Def 2.4, Thm 4.5/4.7 | `ring` — O(1) ring cursor (head/len arithmetic) | [x] |
 | (input/output units) | `trace` — stimulus, trace id/meta/flags, views | [x] |
 | Def 2.1 | `store` — one modality store: ring + slot arena + decay | [ ] |
-| (integrity) | `persist::crc32c` — CRC-32C (HW SSE4.2 + slicing-by-8) | [ ] |
-| (persistence) | `persist::format` — `.smem` binary format: superblock + slot codec | [ ] |
-| (persistence) | `persist::file` — create/open/lock/recover, positional slot writes, durability | [ ] |
+| (integrity) | `persist::crc32c` — CRC-32C (HW SSE4.2 + slicing-by-8) | [x] |
+| (persistence) | `persist::format` — `.smem` binary format: superblock + slot codec | [x] |
+| (persistence) | `persist::file` — create/open/lock/recover, positional slot writes, durability | [x] |
 | Def 2.3, Axiom 3.1 | `system` — `SensoryMemory`: canonical tri-modal system, per-modality locks | [ ] |
 | (Sperling partial report) | `attention` — cues, recency/salience selection, transfer sinks → STM | [ ] |
 | (operations) | `stats` — counters per modality + persistence | [ ] |
