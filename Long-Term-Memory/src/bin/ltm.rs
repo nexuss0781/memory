@@ -236,9 +236,14 @@ fn mutate(command: &str, memory: &mut Memory, a: &[String], now: u64) -> Result<
                 Kind::Episodic => memory.retention_episodic(&k, now)?,
                 Kind::Semantic => memory.retention_semantic(&k, now)?,
             };
+            let record = match kind {
+                Kind::Episodic => memory.retrieve_episodic(&k, now)?,
+                Kind::Semantic => memory.retrieve_semantic(&k, now)?,
+            }
+            .ok_or(Error::NotFound)?;
             Ok(format!(
                 "reviewed decay_exponent={:.9} retention={retention:.9}",
-                long_term_memory::decay_exponent(1)
+                record.decay_exponent()
             ))
         }
         "forget" if a.len() == 2 => {
